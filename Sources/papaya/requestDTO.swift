@@ -1,11 +1,13 @@
 import Vapor
 
 struct RequestDTO {
+    let path: String
     let statusCode: HTTPResponseStatus
     let jsonResponse: String
     let delay: Int
     
-    init(statusCode: HTTPResponseStatus, jsonResponse: String, delay: Int = 0) {
+    init(path: String, statusCode: HTTPResponseStatus, jsonResponse: String, delay: Int = 0) {
+        self.path = path
         self.statusCode = statusCode
         self.jsonResponse = jsonResponse
         self.delay = delay

@@ -1,25 +1,22 @@
-
-enum RequestRegister {
-    static let getRequests: [String: RequestDTO] = [
-        "/api/profiles/my-profile": RequestDTO(
-            statusCode: .ok,
-            jsonResponse: #"{"status": "ok", "id": 123}"#,
-            delay: 200
-        ),
-        "api/profiles/info": RequestDTO(
-            statusCode: .ok,
-            jsonResponse: #"{"hello": "welcome"}"#,
-            delay: 500
-        )
-    ]
+struct RequestRegister {
     
-    static let postRequests: [String: RequestDTO] = [
-        "/api/profiles/create": RequestDTO(
-            statusCode: .ok,
-            jsonResponse: #"{"status": "ok", "id": 123}"#,
-            delay: 100
-        )
-    ]
-    static let putRequests: [String: RequestDTO] = [:]
-    static let deleteRequests: [String: RequestDTO] = [:]
+    func get() -> [String: RequestDTO] {
+        createRequestsMap(getRequests)
+    }
+    
+    func post() -> [String: RequestDTO] {
+        createRequestsMap(postRequests)
+    }
+    
+    func put() -> [String: RequestDTO] {
+        createRequestsMap(putRequests)
+    }
+    
+    func delete() -> [String: RequestDTO] {
+        createRequestsMap(deleteRequests)
+    }
+
+    private func createRequestsMap(_ requests: [RequestDTO]) -> [String: RequestDTO] {
+        Dictionary(uniqueKeysWithValues: requests.map { ($0.path, $0) })
+    }
 }

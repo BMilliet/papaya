@@ -2,11 +2,13 @@ import Vapor
 
 final class Controller {
     
+    private let register = RequestRegister()
+    
     func boot(routes: any RoutesBuilder) async {
-        let getRequests     = RequestRegister.getRequests
-        let postRequests    = RequestRegister.postRequests
-        let putRequests     = RequestRegister.putRequests
-        let deleteRequests  = RequestRegister.deleteRequests
+        let getRequests    = register.get()
+        let postRequests   = register.post()
+        let putRequests    = register.put()
+        let deleteRequests = register.delete()
         
         let methods: [HTTPMethod] = [.GET, .POST, .PUT, .DELETE]
         
